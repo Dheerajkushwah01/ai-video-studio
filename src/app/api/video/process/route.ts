@@ -8,7 +8,7 @@ import { requireAuth, getCurrentUser } from "@/lib/auth";
 import type { JobType } from "@/lib/jobs";
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 600;
+export const maxDuration = 300;
 
 type ProcessOpts = {
   action: "trim" | "merge";

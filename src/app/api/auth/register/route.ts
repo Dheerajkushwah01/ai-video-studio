@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { db, ensureDbSchema } from "@/db";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { hashPassword, createToken, setTokenCookie } from "@/lib/auth";
@@ -15,6 +15,7 @@ export async function POST(req: Request) {
       return Response.json({ error: "Password must be at least 6 characters" }, { status: 400 });
     }
 
+    await ensureDbSchema();
     const existing = await db.query.users.findFirst({ where: eq(users.email, email) });
     if (existing) {
       return Response.json({ error: "Email already registered" }, { status: 409 });

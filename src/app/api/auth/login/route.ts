@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { db, ensureDbSchema } from "@/db";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { verifyPassword, createToken, setTokenCookie } from "@/lib/auth";
@@ -12,6 +12,7 @@ export async function POST(req: Request) {
       return Response.json({ error: "Email and password are required" }, { status: 400 });
     }
 
+    await ensureDbSchema();
     const user = await db.query.users.findFirst({ where: eq(users.email, email) });
     if (!user) {
       return Response.json({ error: "Invalid credentials" }, { status: 401 });
